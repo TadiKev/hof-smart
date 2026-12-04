@@ -39,7 +39,9 @@ docker compose up --build db redis backend celery_worker ml_service
 # Demo data: skills, technicians, jobs and assignments
 docker compose exec backend python manage.py seed_demo --jobs 50 --techs 5
 
-# Front end (in a second terminal)
+# Front end: in Docker...
+docker compose up --build frontend
+# ...or locally, in a second terminal
 cd frontend && npm install && npm run dev
 ```
 

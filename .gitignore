@@ -1,4 +1,3 @@
-PS> @'
 # ---- Python / Django ----
 __pycache__/
 *.py[cod]
@@ -44,4 +43,9 @@ Thumbs.db
 # ---- Other ----
 *.pem
 *.key
-'@ | Out-File -Encoding utf8 .gitignore
+
+# ---- Virtual envs and backups ----
+.venv*/
+venv*/
+*.bak
+*.bak.*

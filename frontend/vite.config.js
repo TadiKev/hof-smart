@@ -2,6 +2,8 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
+const target = process.env.VITE_PROXY_TARGET || "http://localhost:8000";
+
 export default defineConfig({
   plugins: [react()],
   server: {
@@ -10,13 +12,13 @@ export default defineConfig({
     proxy: {
       // Forward all /api calls to Django dev server
       '/api': {
-        target: 'http://localhost:8000',
+        target,
         changeOrigin: true,
         secure: false,
       },
       // if you serve static files from Django in dev:
       '/static': {
-        target: 'http://localhost:8000',
+        target,
         changeOrigin: true,
         secure: false,
       },
